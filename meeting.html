@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#06142b" />
+  <title>SAMORAY Meet | غرفة اجتماع</title>
+  <link rel="icon" href="assets/favicon.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="meeting-page meeting-page-v2">
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <div class="scroll-progress"><span id="scrollProgress"></span></div>
+
+  <header class="site-header" id="header">
+    <a href="index.html#top" class="brand" aria-label="العودة للرئيسية">
+      <img src="assets/samoray-logo.png" alt="شعار SAMORAY" />
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="فتح القائمة" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav" id="mainNav" aria-label="القائمة الرئيسية">
+      <a href="index.html">الرئيسية</a>
+      <a href="meeting.html">غرفة الاجتماع</a>
+      <a href="admin.html">لوحة التحكم</a>
+      <a href="index.html#contact">تواصل معنا</a>
+    </nav>
+    <div class="header-actions">
+      <a class="button button-ghost magnetic" href="admin.html">لوحة التحكم</a>
+    </div>
+  </header>
+
+  <main class="meet-app-shell">
+    <section class="meet-topbar reveal visible">
+      <div class="meet-brand-line">
+        <div class="eyebrow"><span class="pulse-dot"></span> SAMORAY Meet MVP v5</div>
+        <h1>غرفة اجتماع مباشرة</h1>
+        <p id="roomIntroText">رابط مشاركة للعميل، تسجيل تلقائي كامل، تحكم بالكاميرا والمايك، مشاركة شاشة، تفاعلات، ورفع تجريبي يظهر في لوحة التحكم.</p>
+      </div>
+
+      <div class="share-room-card">
+        <div>
+          <small>رابط المشاركة للعميل</small>
+          <strong id="roomCode">---</strong>
+        </div>
+        <div class="share-link-row">
+          <input id="shareLinkInput" type="text" readonly aria-label="رابط الاجتماع" />
+          <button class="control-btn primary" id="copyLinkBtn">نسخ الرابط</button>
+          <a class="control-btn" id="openGuestLinkBtn" href="#" target="_blank" rel="noopener">فتح كرابط عميل</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="meeting-workspace reveal visible" data-delay="90">
+      <div class="meeting-stage-card">
+        <div class="meeting-stage-head">
+          <div>
+            <span class="meeting-status live" id="meetingStatus">جاهز للانضمام</span>
+            <b id="recordingStatus">التسجيل الكامل يبدأ تلقائيًا بعد الانضمام</b>
+            <small class="connection-note" id="connectionStatus">وضع تجريبي — الاتصال الحقيقي ينتظر Backend</small>
+          </div>
+          <div class="stage-metrics">
+            <span><small>المدة</small><strong id="meetingTimer">00:00</strong></span>
+            <span><small>الرفع</small><strong id="uploadStatus">لم يبدأ</strong></span>
+            <span><small>المشاركون</small><strong id="participantCount">4</strong></span>
+          </div>
+        </div>
+
+        <div class="meeting-stage-grid" id="meetingGrid">
+          <article class="participant-tile local-tile active-speaker" data-name="أنت">
+            <video id="localVideo" autoplay muted playsinline></video>
+            <div class="tile-muted-state" id="cameraOffState">الكاميرا متوقفة</div>
+            <div class="reaction-pop" id="localReaction" hidden>👍</div>
+            <div class="tile-overlay">
+              <span>أنت</span>
+              <small id="localDeviceStatus">لم يتم تشغيل الكاميرا</small>
+            </div>
+          </article>
+          <article class="participant-tile placeholder-tile" data-name="العميل"><div class="avatar">C</div><span>العميل</span><small>ينضم عبر الرابط</small></article>
+          <article class="participant-tile placeholder-tile" data-name="المستشار"><div class="avatar">S</div><span>المستشار</span><small>متاح للانضمام</small></article>
+          <article class="participant-tile placeholder-tile" data-name="ضيف"><div class="avatar">+</div><span>ضيف إضافي</span><small>يدعم 3 وأكثر</small></article>
+        </div>
+
+        <div class="screen-share-preview" id="screenSharePreview" hidden>
+          <div class="screen-share-head">
+            <strong>مشاركة الشاشة تعمل الآن</strong>
+            <button class="control-btn danger" id="stopShareBtn">إيقاف المشاركة</button>
+          </div>
+          <video id="screenVideo" autoplay muted playsinline></video>
+        </div>
+
+        <div class="reaction-bar" id="reactionBar" hidden>
+          <button data-emoji="👍">👍</button>
+          <button data-emoji="👏">👏</button>
+          <button data-emoji="🔥">🔥</button>
+          <button data-emoji="✅">✅</button>
+          <button data-emoji="❤️">❤️</button>
+          <button data-emoji="😂">😂</button>
+        </div>
+
+        <div class="meeting-dock" aria-label="أدوات الاجتماع">
+          <button class="dock-btn primary" id="startMeetingBtn" title="بدء/انضمام للاجتماع">بدء الاجتماع</button>
+          <button class="dock-btn" id="toggleMicBtn" disabled title="إطفاء/تشغيل المايك">🎙️ <span>المايك</span></button>
+          <button class="dock-btn" id="toggleCameraBtn" disabled title="إطفاء/تشغيل الكاميرا">🎥 <span>الكاميرا</span></button>
+          <button class="dock-btn" id="shareScreenBtn" disabled title="مشاركة الشاشة">🖥️ <span>مشاركة الشاشة</span></button>
+          <button class="dock-btn" id="raiseHandBtn" disabled title="رفع اليد">✋ <span>رفع اليد</span></button>
+          <button class="dock-btn" id="reactionToggleBtn" disabled title="التفاعلات">😊 <span>تفاعل</span></button>
+          <button class="dock-btn" id="addGuestBtn" title="إضافة مشارك تجريبي">➕ <span>ضيف</span></button>
+          <button class="dock-btn danger" id="endMeetingBtn" disabled title="إنهاء الاجتماع">إنهاء</button>
+        </div>
+
+        <div class="recording-result" id="recordingResult" hidden>
+          <div>
+            <b>تم تجهيز التسجيل الكامل</b>
+            <span id="recordingFileInfo">ملف WebM يحتوي على الكاميرا، مشاركة الشاشة، الإيموجي، رفع اليد، وسجل النشاط</span>
+          </div>
+          <a class="button button-primary" id="downloadRecording" href="#" download>تحميل التسجيل</a>
+          <a class="button button-ghost" id="openDashboard" href="admin.html">عرضه في لوحة التحكم</a>
+        </div>
+      </div>
+
+      <aside class="meeting-side-panel">
+        <div class="side-card participant-panel">
+          <div class="panel-title-row">
+            <h3>المشاركون</h3>
+            <span id="participantBadge">4</span>
+          </div>
+          <div class="participant-list" id="participantList"></div>
+        </div>
+
+        <div class="side-card activity-panel">
+          <div class="panel-title-row">
+            <h3>النشاط داخل الاجتماع</h3>
+            <span>Live</span>
+          </div>
+          <div class="activity-feed" id="activityFeed">
+            <p>الغرفة جاهزة. انسخ الرابط وأرسله للعميل.</p>
+          </div>
+        </div>
+
+        <div class="side-card flow-panel">
+          <h3>مسار التسجيل</h3>
+          <ol class="flow-list">
+            <li class="done">فتح غرفة الاجتماع</li>
+            <li id="stepCamera">طلب إذن الكاميرا والمايك</li>
+            <li id="stepRecord">بدء تسجيل كامل للفيديو والشاشة والتفاعلات</li>
+            <li id="stepUpload">رفع التسجيل إلى Google Drive</li>
+            <li id="stepDashboard">ظهور الملف في لوحة التحكم</li>
+          </ol>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer mini-footer">
+    <div class="container footer-bottom">
+      <span>© <span id="year"></span> SAMORAY Business Solutions</span>
+      <span>Meeting MVP Prototype</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // اتركها فارغة إذا كان Backend على نفس الدومين.
+    // إذا كان Backend على رابط آخر ضع الرابط هنا مثل: https://meet-api.example.com
+    window.SAMORAY_SIGNALING_URL = '';
+    window.SAMORAY_ICE_SERVERS = [{ urls: 'stun:stun.l.google.com:19302' }];
+  </script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    if (!window.io) {
+      document.write('<script src="https://cdn.socket.io/4.8.1/socket.io.min.js"><\/script>');
+    }
+  </script>
+  <script src="meeting.js"></script>
+</body>
+</html>

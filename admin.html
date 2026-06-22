@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#06142b" />
+  <title>SAMORAY Admin | لوحة الاجتماعات</title>
+  <link rel="icon" href="assets/favicon.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="admin-page">
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <div class="scroll-progress"><span id="scrollProgress"></span></div>
+
+  <header class="site-header" id="header">
+    <a href="index.html#top" class="brand" aria-label="العودة للرئيسية">
+      <img src="assets/samoray-logo.png" alt="شعار SAMORAY" />
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="فتح القائمة" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav" id="mainNav" aria-label="القائمة الرئيسية">
+      <a href="index.html">الرئيسية</a>
+      <a href="meeting.html">غرفة الاجتماع</a>
+      <a href="admin.html">لوحة التحكم</a>
+      <a href="index.html#contact">تواصل معنا</a>
+    </nav>
+    <div class="header-actions">
+      <a class="button button-primary magnetic" href="meeting.html">إنشاء اجتماع</a>
+    </div>
+  </header>
+
+  <main class="admin-shell section">
+    <div class="container">
+      <div class="admin-heading reveal visible">
+        <div>
+          <div class="eyebrow">SAMORAY Control Panel</div>
+          <h1>لوحة تحكم الاجتماعات</h1>
+          <p>إدارة الاجتماعات، رابط العميل، حالة التسجيل، مشاركة الشاشة، وحالة الرفع على Google Drive.</p>
+        </div>
+        <div class="admin-actions">
+          <a class="button button-primary" href="meeting.html">اجتماع جديد</a>
+          <button class="button button-ghost" id="clearDemoData">مسح بيانات التجربة</button>
+        </div>
+      </div>
+
+      <div class="admin-stats">
+        <article><small>إجمالي الاجتماعات</small><b id="totalMeetings">0</b></article>
+        <article><small>تم تسجيلها</small><b id="recordedMeetings">0</b></article>
+        <article><small>تم رفعها</small><b id="uploadedMeetings">0</b></article>
+        <article><small>قيد المعالجة</small><b id="processingMeetings">0</b></article>
+      </div>
+
+      <section class="admin-table-card">
+        <div class="table-card-head">
+          <h2>سجل الاجتماعات</h2>
+          <span id="lastUpdated">—</span>
+        </div>
+        <div class="responsive-table">
+          <table class="meetings-table">
+            <thead>
+              <tr>
+                <th>الغرفة</th>
+                <th>التاريخ</th>
+                <th>المدة</th>
+                <th>المشاركون</th>
+                <th>رابط العميل</th>
+                <th>التفاعل</th>
+                <th>التسجيل</th>
+                <th>Google Drive</th>
+                <th>الإجراء</th>
+              </tr>
+            </thead>
+            <tbody id="meetingsTableBody"></tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="emptyState">
+          <img src="assets/samoray-logo.png" alt="SAMORAY" />
+          <h3>لا توجد اجتماعات بعد</h3>
+          <p>جرّب إنشاء اجتماع من صفحة غرفة الاجتماع، وبعد إنهائه سيظهر هنا تلقائيًا.</p>
+          <a class="button button-primary" href="meeting.html">بدء تجربة اجتماع</a>
+        </div>
+      </section>
+
+      <section class="backend-note">
+        <h2>جاهز للمرحلة التالية</h2>
+        <p>للتشغيل الحقيقي: نربط هذه اللوحة مع Backend وقاعدة بيانات، ثم نرفع التسجيلات إلى Google Drive باستخدام Drive API ومجلد مخصص للتسجيلات.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer mini-footer">
+    <div class="container footer-bottom">
+      <span>© <span id="year"></span> SAMORAY Business Solutions</span>
+      <span>Admin MVP Prototype</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
