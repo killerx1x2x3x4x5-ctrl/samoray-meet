@@ -1,0 +1,19 @@
+{
+  "name": "samoray-meet-backend",
+  "version": "1.0.0",
+  "description": "Backend MVP for SAMORAY Meet WebRTC signaling and Google Drive uploads",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "googleapis": "^144.0.0",
+    "multer": "^1.4.5-lts.1",
+    "socket.io": "^4.8.1"
+  }
+}
